@@ -94,13 +94,6 @@ function start() {
 		}
 	}
 	new ResizeObserver(layout).observe(word);
-	// (the tags step aside while either footer is in view, css/stamps.css)
-	const seen = new Set();
-	const io = new IntersectionObserver((entries) => {
-		for (const e of entries) seen[e.isIntersecting ? 'add' : 'delete'](e.target);
-		document.documentElement.classList.toggle('is-footer', seen.size > 0);
-	});
-	for (const el of document.querySelectorAll('.stamps__word, .peelword__word')) io.observe(el);
 
 	// a sticker's place in the row (where it's stuck, or would be)
 	function place(l, x, y, duration = 0) {
