@@ -4,7 +4,7 @@ Some inspiration for things to peel off a page, from stickers and stamps to old 
 
 ![Peel-Off Effects](og-image.jpg)
 
-[Demo](https://tympanus.net/Demos/PeelOffFilm/)
+[Demo](https://tympanus.net/Demos/PeelOffEffects/)
 
 ## Installation
 
