@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400" role="img" aria-label="A midnight blue gift bag with gold rope handles and tissue paper peeking out">
+<ellipse cx="100" cy="178" rx="66" ry="9" fill="#000" opacity="0.28"/>
+<path d="M54,80 L146,80 L156,174 L44,174 Z" fill="#15203a"/>
+<path d="M146,80 L164,86 L170,168 L156,174 Z" fill="#0d1527"/>
+<path d="M72,80 C72,48 98,44 100,62" fill="none" stroke="#d9b44a" stroke-width="5" stroke-linecap="round"/>
+<path d="M128,80 C128,48 102,44 100,62" fill="none" stroke="#c49c37" stroke-width="5" stroke-linecap="round"/>
+<path d="M66,82 L84,44 L98,82 Z" fill="#efe6d2"/>
+<path d="M88,82 L108,36 L124,82 Z" fill="#45c4cb"/>
+<path d="M112,82 L132,50 L140,82 Z" fill="#e7dcc4"/>
+<path d="M54,80 L146,80 L147,90 L53,90 Z" fill="#1c2a4a"/>
+<path d="M100,112 l4,9 9,1 -7,6 2,9 -8,-5 -8,5 2,-9 -7,-6 9,-1 Z" fill="#d9b44a"/>
+</svg>

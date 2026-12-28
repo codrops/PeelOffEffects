@@ -1,0 +1,105 @@
+/* A word as one sticker (js/peelword.js), half as wide as the grid,
+   centred, taken anywhere. Its canvas scrolls with it,
+   reaching above it for the flap. */
+.peelword {
+	position: relative;
+	padding: var(--s-60) var(--margin) calc(var(--s-60) * 2);
+}
+
+@media (min-width: 53em) {
+	.peelword {
+		padding: var(--s-60) calc(var(--s-60) * 2) calc(var(--s-60) * 2);
+	}
+}
+
+.peelword__word {
+	position: relative;
+	width: 50%;
+	margin-inline: auto;
+	height: var(--word-height, 10vw);
+}
+
+/* the word: its own canvas, a little bigger than the word all round for its
+   edge (sized and placed by js/peelword.js) */
+.peelword__sheet {
+	position: absolute;
+	top: 0;
+	left: 0;
+	filter: drop-shadow(0 0.6px 0.7px rgb(0 0 0 / 22%));
+}
+
+.peelword.is-peeled .peelword__sheet {
+	visibility: hidden;
+}
+
+/* where the corner is taken: a touch there doesn't scroll */
+.peelword__corner {
+	position: absolute;
+	width: 100px;
+	height: 100px;
+	margin: -50px 0 0 -50px;
+	border-radius: 50%;
+	touch-action: none;
+}
+
+.peelword.is-peeled .peelword__corner {
+	display: none;
+}
+
+/* taken anywhere (no corner, js/peelword.js): a sideways drag on the word
+   peels it, an up or down one scrolls */
+.peelword__word.is-anywhere {
+	touch-action: pan-y;
+}
+
+.is-anywhere .peelword__corner {
+	display: none;
+}
+
+html.is-grab-word,
+html.is-grab-word * {
+	cursor: grab;
+}
+
+html.is-peeling-word,
+html.is-peeling-word * {
+	cursor: grabbing;
+}
+
+/* what's lifted, drawn while it's peeled */
+.peelword__gl {
+	position: absolute;
+	left: 0;
+	z-index: 2;
+	pointer-events: none;
+}
+
+/* thrown, over the whole window until it's out of it */
+.peelword__gl.is-flying {
+	position: fixed;
+	top: 0 !important;
+}
+
+/* the keyboard's way: seen only when it has focus */
+.peelword__peel {
+	position: absolute;
+	top: 0;
+	left: var(--margin);
+	clip-path: inset(50%);
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.peelword__peel:focus-visible {
+	clip-path: none;
+	width: auto;
+	height: auto;
+	padding: 9px 14px;
+	border: 0;
+	border-radius: 10px;
+	background: #fff;
+	color: #000;
+	font: inherit;
+}

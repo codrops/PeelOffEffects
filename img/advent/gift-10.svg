@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400" role="img" aria-label="An aqua gift box tied with a cranberry ribbon and bow">
+<ellipse cx="100" cy="178" rx="66" ry="9" fill="#000" opacity="0.28"/>
+<polygon points="42.0,85.0 100.0,114.0 100.0,172.0 42.0,143.0" fill="#45c4cb"/>
+<polygon points="100.0,114.0 158.0,85.0 158.0,143.0 100.0,172.0" fill="#379da2"/>
+<polygon points="100.0,56.0 158.0,85.0 100.0,114.0 42.0,85.0" fill="#6ad0d5"/>
+<polygon points="76.8,67.6 134.8,96.6 123.2,102.4 65.2,73.4" fill="#c14248"/>
+<polygon points="123.2,67.6 134.8,73.4 76.8,102.4 65.2,96.6" fill="#c14248"/>
+<polygon points="65.2,96.6 76.8,102.4 76.8,160.4 65.2,154.6" fill="#b8282f"/>
+<polygon points="134.8,96.6 123.2,102.4 123.2,160.4 134.8,154.6" fill="#932026"/>
+<path d="M100.0,82.0 C70.0,51.0 56.0,79.0 100.0,82.0 Z" fill="#bc3339"/>
+<path d="M100.0,82.0 C130.0,51.0 144.0,79.0 100.0,82.0 Z" fill="#a22329"/>
+<path d="M98.0,85.0 L84.0,101.0 L91.0,102.0 Z" fill="#8a1e23"/>
+<path d="M102.0,85.0 L115.0,100.0 L108.0,102.0 Z" fill="#811c21"/>
+<ellipse cx="100.0" cy="81.0" rx="7" ry="5.5" fill="#ca5e63"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400" role="img" aria-label="A wide cream gift box with a green ribbon and bow">
+<ellipse cx="100" cy="178" rx="66" ry="9" fill="#000" opacity="0.28"/>
+<polygon points="24.0,122.0 100.0,160.0 100.0,196.0 24.0,158.0" fill="#efe6d2"/>
+<polygon points="100.0,160.0 176.0,122.0 176.0,158.0 100.0,196.0" fill="#bfb8a8"/>
+<polygon points="100.0,84.0 176.0,122.0 100.0,160.0 24.0,122.0" fill="#f2ebdb"/>
+<polygon points="68.1,100.0 144.1,138.0 131.9,144.0 55.9,106.0" fill="#3a6f5a"/>
+<polygon points="131.9,100.0 144.1,106.0 68.1,144.0 55.9,138.0" fill="#3a6f5a"/>
+<polygon points="55.9,138.0 68.1,144.0 68.1,180.0 55.9,174.0" fill="#1f5b43"/>
+<polygon points="144.1,138.0 131.9,144.0 131.9,180.0 144.1,174.0" fill="#194936"/>
+<path d="M100.0,119.0 C70.0,88.0 56.0,116.0 100.0,119.0 Z" fill="#2a634c"/>
+<path d="M100.0,119.0 C130.0,88.0 144.0,116.0 100.0,119.0 Z" fill="#1b503b"/>
+<path d="M98.0,122.0 L84.0,138.0 L91.0,139.0 Z" fill="#174432"/>
+<path d="M102.0,122.0 L115.0,137.0 L108.0,139.0 Z" fill="#16402f"/>
+<ellipse cx="100.0" cy="118.0" rx="7" ry="5.5" fill="#578472"/>
+</svg>

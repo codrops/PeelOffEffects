@@ -1,0 +1,24 @@
+/* The haze layers under a film (js/filmGrid.js) */
+
+/* What's under a film isn't crystal clear: a little soft where it's
+   stuck, more under the curl and the frosted part that's peeled back. Their
+   outlines are set from js/filmGrid.js as the film folds; they're blurred
+   live only while a flap hangs over another picture (baked copies
+   otherwise, css/grid.css). */
+.film__haze {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.film__haze--stuck {
+	-webkit-backdrop-filter: blur(var(--film-blur, 0.8px)) contrast(0.94) saturate(0.92);
+	backdrop-filter: blur(var(--film-blur, 0.8px)) contrast(0.94) saturate(0.92);
+}
+
+.film__haze--curl,
+.film__haze--flap {
+	-webkit-backdrop-filter: blur(var(--flap-blur, 4.5px));
+	backdrop-filter: blur(var(--flap-blur, 4.5px));
+	clip-path: polygon(0 0, 0 0, 0 0);
+}

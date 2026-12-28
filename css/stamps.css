@@ -1,0 +1,85 @@
+/* A row of small pictures, each a sticker (js/footer.js), half as wide as the grid, centred, a small
+   title over it (and over the footer's word); the pictures themselves only for screen readers, once
+   the stickers are drawn */
+.stamps {
+	padding: var(--s-60) var(--margin);
+}
+
+@media (min-width: 53em) {
+	.stamps {
+		padding: calc(var(--s-30) * 3) calc(var(--s-60) * 2) var(--s-60);
+	}
+}
+
+/* (the footer's word has the same title, css/peelword.css): set as the grid's row titles, on the
+   left, in line with them */
+.stamps__title,
+.peelword__title {
+	margin: 0 0 var(--s-30);
+	text-align: left;
+	font: inherit;
+	font-weight: 500;
+	color: var(--color-strong);
+}
+
+.stamps__word {
+	position: relative;
+	width: 50%;
+	margin-inline: auto;
+	height: calc(var(--word-height, 10vw) * 1.06);
+}
+
+.stamps__word img {
+	width: 18%;
+	height: auto;
+}
+
+.stamps.is-ready .stamps__word img {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.stamps__sticker {
+	position: absolute;
+	top: 0;
+	left: 0;
+	touch-action: none;
+	filter: drop-shadow(0 0.6px 0.7px rgb(0 0 0 / 22%));
+}
+
+.stamps__sticker.is-grab {
+	cursor: grab;
+}
+
+/* off and carried: over the others (drawn by the shader, js/footer.js) */
+.stamps__sticker.is-held {
+	z-index: 1;
+}
+
+html.is-peeling,
+html.is-peeling * {
+	cursor: grabbing;
+}
+
+/* what's lifted of a sticker, drawn while it's peeled, carried or stuck down */
+.stamps__gl {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 3;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* the tags step aside at the footers, over their stickers */
+.frame__tags {
+	transition: color 0.4s, background-color 0.6s, border-color 0.6s, opacity 0.4s;
+}
+
+html.is-footer .frame__tags {
+	opacity: 0;
+	pointer-events: none;
+}

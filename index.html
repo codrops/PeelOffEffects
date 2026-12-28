@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Peel-Off Effects | Codrops</title>
+		<meta name="description" content="Some inspiration for things to peel off a page, from stickers and stamps to old wallpaper, posters and plasters. Made with WebGL and GSAP." />
+		<link rel="canonical" href="https://tympanus.net/Demos/PeelOffFilm/" />
+		<meta name="theme-color" content="#000" />
+		<!-- Social preview: absolute URLs, image 1200x630 -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Codrops" />
+		<meta property="og:title" content="Peel-Off Effects | Codrops" />
+		<meta property="og:description" content="Some inspiration for things to peel off a page, from stickers and stamps to old wallpaper, posters and plasters. Made with WebGL and GSAP." />
+		<meta property="og:url" content="https://tympanus.net/Demos/PeelOffFilm/" />
+		<meta property="og:image" content="https://tympanus.net/Demos/PeelOffFilm/og-image.jpg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="A row of things being peeled off a black page: a black-and-white portrait, an old wallpaper torn down the middle, a sticker and a security seal" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:site" content="@codrops" />
+		<meta name="twitter:title" content="Peel-Off Effects | Codrops" />
+		<meta name="twitter:description" content="Some inspiration for things to peel off a page, from stickers and stamps to old wallpaper, posters and plasters. Made with WebGL and GSAP." />
+		<meta name="twitter:image" content="https://tympanus.net/Demos/PeelOffFilm/og-image.jpg" />
+		<meta name="twitter:image:alt" content="A row of things being peeled off a black page: a black-and-white portrait, an old wallpaper torn down the middle, a sticker and a security seal" />
+		<link rel="icon" type="image/svg+xml" href="https://tympanus.net/favicon/favicon.svg" />
+		<link rel="shortcut icon" href="https://tympanus.net/favicon/favicon.ico" />
+		<script>document.documentElement.classList.add('js');</script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=block" />
+		<link rel="stylesheet" type="text/css" href="css/base.css" />
+		<link rel="stylesheet" type="text/css" href="css/film.css" />
+		<link rel="stylesheet" type="text/css" href="css/grid.css" />
+		<link rel="stylesheet" type="text/css" href="css/stamps.css" />
+		<link rel="stylesheet" type="text/css" href="css/peelword.css" />
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "WebPage",
+			"name": "Peel-Off Effects",
+			"description": "Some inspiration for things to peel off a page, from stickers and stamps to old wallpaper, posters and plasters. Made with WebGL and GSAP.",
+			"url": "https://tympanus.net/Demos/PeelOffFilm/",
+			"author": { "@type": "Organization", "name": "Codrops", "url": "https://tympanus.net/codrops/" },
+			"isPartOf": { "@type": "WebSite", "name": "Codrops", "url": "https://tympanus.net/codrops/" },
+			"relatedLink": ["https://github.com/codrops/PeelOffFilm"]
+		}
+		</script>
+		<!-- Added on the live server only, leave commented out in the repo -->
+		<!--script src="//tympanus.net/codrops/adpacks/analytics.js"></script-->
+	</head>
+
+	<body class="loading">
+		<!-- Codrops: the demo's title, links and tags. -->
+		<header class="frame">
+			<!-- The title and links on one frosted panel (css/base.css) -->
+			<div class="frame__head">
+				<h1 class="frame__title">Peel-Off Effects</h1>
+				<nav class="frame__links" aria-label="Demo links">
+					<a href="https://tympanus.net/codrops/hub/">All demos</a>
+					<a href="https://github.com/codrops/PeelOffFilm">GitHub</a>
+				</nav>
+			</div>
+			<button class="frame__sound" type="button" aria-pressed="true">Sound on</button>
+			<nav class="frame__tags" aria-label="Tags">
+				<a href="https://tympanus.net/codrops/hub/tag/webgl/">webgl</a>
+				<a href="https://tympanus.net/codrops/hub/tag/gsap/">gsap</a>
+				<a href="https://tympanus.net/codrops/hub/tag/3d/">3d</a>
+				<a href="https://tympanus.net/codrops/hub/tag/draggable/">draggable</a>
+			</nav>
+		</header>
+
+		<main>
+			<h2 class="visually-hidden">Pictures</h2>
+			<!-- Each picture comes under its own protective film (js/filmGrid.js), a row of five per look (LOOKS), each with a made-up caption -->
+			<ul class="grid" data-film-grid data-corner="top-right">
+				<!-- The picture peeled off like a stamp -->
+				<li class="grid__row"><h3 class="grid__heading">Paper stamp</h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/prints/1.webp" width="800" height="1000" alt="A black-and-white portrait: long wet hair blown across the face, a wool coat held closed at the collar" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Wind from the sea</span> <span>Ottilie Brandt</span> <span>1996 · Silver print · 24&nbsp;×&nbsp;30&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/prints/2.webp" width="800" height="1000" alt="A black-and-white portrait in profile: swept-back hair and a worn leather jacket against a pale sky" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Leather jacket, profile</span> <span>Sora Lindqvist</span> <span>1998 · Silver print · 24&nbsp;×&nbsp;30&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/prints/3.webp" width="800" height="1000" alt="A black-and-white photo: short blond hair, a black suit and a white shirt, mid-stride, looking back" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Walking out</span> <span>Inês Moreau</span> <span>2001 · Silver print · 28&nbsp;×&nbsp;35&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/prints/4.webp" width="800" height="1000" alt="A black-and-white portrait: cropped hair and a trench coat with its collar up, looking at the camera" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Collar up</span> <span>Rafael Okoye</span> <span>2003 · Silver print · 24&nbsp;×&nbsp;30&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/prints/5.webp" width="800" height="1000" alt="A black-and-white portrait: windblown dark hair, a dark coat held open over a white shirt, looking away" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Before the rain</span> <span>Edda Marchetti</span> <span>2006 · Silver print · 28&nbsp;×&nbsp;35&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<!-- A clear film -->
+				<li class="grid__row"><h3 class="grid__heading">Clear film</h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/portraits/1.webp" width="600" height="750" alt="A red-haired woman in a white coat with a high collar against a blue wall" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Collar study, blue</span> <span>Maren Achterberg</span> <span>2019 · Chromogenic print · 40&nbsp;×&nbsp;50&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/portraits/2.webp" width="600" height="750" alt="A woman with slicked-back hair in a black ruffled coat against orange" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Black ruffle</span> <span>Tomás Ferreira</span> <span>2020 · Chromogenic print · 40&nbsp;×&nbsp;50&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/portraits/3.webp" width="600" height="750" alt="A woman in a red funnel-neck top seen from below against a blue sky" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Red funnel neck</span> <span>Yusra Haddad</span> <span>2021 · Chromogenic print · 50&nbsp;×&nbsp;62.5&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/portraits/4.webp" width="600" height="750" alt="A blonde woman in a white coat with a ruffled collar against a yellow wall" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Long hair, yellow wall</span> <span>Jonas Vilhelmsen</span> <span>2021 · Chromogenic print · 40&nbsp;×&nbsp;50&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/portraits/5.webp" width="600" height="750" alt="A woman with dark curls and large hoop earrings in a white jacket against green" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Hoops and bouclé</span> <span>Amara Nwosu</span> <span>2022 · Chromogenic print · 40&nbsp;×&nbsp;50&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<!-- A stamp that marks the page -->
+				<li class="grid__row"><h3 class="grid__heading">Marked page</h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--album">
+							<img src="img/album/run.webp" width="600" height="750" alt="A football sticker: a player in light blue and white, running at the ball" />
+							<img class="album" src="img/album/run-slot.webp" width="800" height="1000" alt="Its empty slot in the album, number 114, with his outline" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Elio Marques</span> <span>Marejada FC</span> <span>No. 114 · Football sticker · 48&nbsp;×&nbsp;60&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--album">
+							<img src="img/album/standing.webp" width="600" height="750" alt="A football sticker: a player in burgundy, white and gold, standing, long-haired, hands by his sides" />
+							<img class="album" src="img/album/standing-slot.webp" width="800" height="1000" alt="Its empty slot in the album, number 37, with his outline" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Bruno Castellar</span> <span>Union Oakhaven</span> <span>No. 37 · Football sticker · 48&nbsp;×&nbsp;60&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--album">
+							<img src="img/album/kick.webp" width="600" height="750" alt="A football sticker: a player in green, white and orange, in the air, kicking the ball above his head" />
+							<img class="album" src="img/album/kick-slot.webp" width="800" height="1000" alt="Its empty slot in the album, number 162, with his outline" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Kofi Adair</span> <span>Verdemar 09</span> <span>No. 162 · Football sticker · 48&nbsp;×&nbsp;60&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--album">
+							<img src="img/album/dribble.webp" width="600" height="750" alt="A football sticker: a player in burgundy and yellow, running with the ball" />
+							<img class="album" src="img/album/dribble-slot.webp" width="800" height="1000" alt="Its empty slot in the album, number 208, with his outline" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Samuel Okonda</span> <span>Atlético Brasa</span> <span>No. 208 · Football sticker · 48&nbsp;×&nbsp;60&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--album">
+							<img src="img/album/ball.webp" width="600" height="750" alt="A football sticker: a player in red and yellow, one foot on the ball" />
+							<img class="album" src="img/album/ball-slot.webp" width="800" height="1000" alt="Its empty slot in the album, number 251, with his outline" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Joaquim Sorel</span> <span>Racing Montsol</span> <span>No. 251 · Football sticker · 48&nbsp;×&nbsp;60&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<!-- Torn down the middle -->
+				<li class="grid__row"><h3 class="grid__heading">Torn</h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/papers/roses.webp" width="800" height="1000" alt="Old wallpaper with bunches of pink roses between stripes" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Roses for the guest room</span> <span>Maud Ellery</span> <span>1911 · Wallpaper · 53&nbsp;×&nbsp;66&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/papers/ogee.webp" width="800" height="1000" alt="Old wallpaper with curved bands in brown, mustard and cream" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Mustard, twice a day</span> <span>Bruno Castell</span> <span>1973 · Wallpaper · 53&nbsp;×&nbsp;66&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/papers/blossom.webp" width="800" height="1000" alt="Old wallpaper with birds on blossoming branches, on pale blue" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Nine birds and a draught</span> <span>Ines Falk</span> <span>1926 · Wallpaper · 53&nbsp;×&nbsp;66&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/papers/damask.webp" width="800" height="1000" alt="Old wallpaper with a dark red damask of large leaves" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Red for the dining room</span> <span>Tobias Wren</span> <span>1894 · Wallpaper · 53&nbsp;×&nbsp;66&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/papers/vine.webp" width="800" height="1000" alt="Old wallpaper with trailing leaves on sage green" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Vine behind the piano</span> <span>Maud Ellery</span> <span>1919 · Wallpaper · 53&nbsp;×&nbsp;66&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<!-- Torn from wherever it's taken -->
+				<li class="grid__row"><h3 class="grid__heading">Torn anywhere, any way</h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/wrapping/red.webp" width="600" height="750" alt="Red wrapping paper with bursts of gold petals" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Fireworks, red</span> <span>Valentina Roas</span> <span>2015 · Wrapping paper · 56&nbsp;×&nbsp;70&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/wrapping/navy.webp" width="600" height="750" alt="Gold wrapping paper covered in small navy pebbles" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Pebbles, navy</span> <span>Matteo Grieco</span> <span>2016 · Wrapping paper · 56&nbsp;×&nbsp;70&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/wrapping/green.webp" width="600" height="750" alt="Crinkled green wrapping paper with rows of gold bursts" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Dandelions, green</span> <span>Hiroko Lund</span> <span>2017 · Wrapping paper · 56&nbsp;×&nbsp;70&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/wrapping/teal.webp" width="600" height="750" alt="Dark teal wrapping paper with gold drops and swirls" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Swirls, teal</span> <span>Valentina Roas</span> <span>2018 · Wrapping paper · 56&nbsp;×&nbsp;70&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/wrapping/gold.webp" width="600" height="750" alt="Gold wrapping paper with a fine speckled pattern" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Speckles, gold</span> <span>Oskar Penn</span> <span>2019 · Wrapping paper · 56&nbsp;×&nbsp;70&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<!-- Stickers -->
+				<li class="grid__row"><h3 class="grid__heading">Stickers</h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--sticker"><img src="img/stickers/tree.webp" width="800" height="1000" alt="A sticker of a Christmas tree with a face, striped socks and black boots, waving" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Dressed for the party</span> <span>Studio Halde</span> <span>2026 · Vinyl sticker · 6&nbsp;×&nbsp;8&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--sticker"><img src="img/stickers/santa.webp" width="800" height="1000" alt="A sticker of a small Santa with two stars" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Little Santa</span> <span>Studio Halde</span> <span>2026 · Vinyl sticker · 6&nbsp;×&nbsp;8&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--sticker"><img src="img/stickers/unicorn.webp" width="800" height="1000" alt="A sticker of a unicorn with a rainbow mane" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Rainbow unicorn</span> <span>Studio Halde</span> <span>2026 · Vinyl sticker · 6&nbsp;×&nbsp;8&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--sticker"><img src="img/stickers/girl.webp" width="800" height="1000" alt="A sticker of a girl with two hair buns, holding a present" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">A present for you</span> <span>Mina Okafor</span> <span>2026 · Vinyl sticker · 6&nbsp;×&nbsp;8&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--sticker"><img src="img/stickers/goat.webp" width="800" height="1000" alt="A sticker of a goat dancing in a striped dress and big boots" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Dancing goat</span> <span>Mina Okafor</span> <span>2026 · Vinyl sticker · 6&nbsp;×&nbsp;8&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<!-- Postage stamps -->
+				<li class="grid__row"><h3 class="grid__heading">Postage stamps</h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout"><img src="img/stamp.webp" width="400" height="500" alt="A Brazilian-style postage stamp, 20 cruzeiros, 1960: the twin towers of Brasília in front of a low sun, mirrored in a pool" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Brasília</span> <span>Lúcia Andrade</span> <span>1960 · Postage stamp · 30&nbsp;×&nbsp;40&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout"><img src="img/stamps/thailand.webp" width="800" height="1000" alt="A Thai-style postage stamp, 50 satang, 1963: a temple’s three spires on stepped terraces in front of a low sun drawn in lines, mirrored in the river" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Bangkok</span> <span>Anong Wattana</span> <span>1963 · Postage stamp · 30&nbsp;×&nbsp;40&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout"><img src="img/stamps/japan.webp" width="800" height="1000" alt="A Japanese-style postage stamp, 10 yen, 1958: Mount Fuji, a red sun drawn in lines and a five-storey pagoda, mirrored in a lake" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Fujisan</span> <span>Aiko Tamura</span> <span>1958 · Postage stamp · 30&nbsp;×&nbsp;40&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout"><img src="img/stamps/india.webp" width="800" height="1000" alt="An Indian-style postage stamp, 15 naye paise, 1961: a domed white mausoleum and its minarets in front of a sun drawn in lines, mirrored in a long pool" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Agra</span> <span>Meera Iyer</span> <span>1961 · Postage stamp · 30&nbsp;×&nbsp;40&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout"><img src="img/stamps/egypt.webp" width="800" height="1000" alt="An Egyptian-style postage stamp, 10 mils, 1959: three pyramids, a palm and a blue sun drawn in lines, by the Nile" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Giza</span> <span>Laila Mansour</span> <span>1959 · Postage stamp · 30&nbsp;×&nbsp;40&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<!-- An advent calendar: each door peeled off as the first row's pictures are, a gift behind it (its download button is only for show) -->
+				<li class="grid__row"><h3 class="grid__heading">Advent calendar</h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--advent">
+							<img src="img/advent/door-10.webp" width="600" height="750" alt="An advent calendar door: London at Christmas, Thursday, 10 December" />
+							<div class="advent">
+								<img class="advent__gift" src="img/advent/gift-10.svg" width="400" height="400" alt="An aqua gift box tied with a cranberry ribbon and bow" />
+								<span class="advent__download" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg></span>
+							</div>
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">10 December</span> <span>London</span> <span>Thursday · A gift behind the door</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--advent">
+							<img src="img/advent/door-19.webp" width="600" height="750" alt="An advent calendar door: a snowy village in the Alps, Saturday, 19 December" />
+							<div class="advent">
+								<img class="advent__gift" src="img/advent/gift-19.svg" width="400" height="400" alt="A wide cream gift box with a green ribbon and bow" />
+								<span class="advent__download" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg></span>
+							</div>
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">19 December</span> <span>A village in the Alps</span> <span>Saturday · A gift behind the door</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--advent">
+							<img src="img/advent/door-4.webp" width="600" height="750" alt="An advent calendar door: Paris in the snow, Friday, 4 December" />
+							<div class="advent">
+								<img class="advent__gift" src="img/advent/gift-4.svg" width="400" height="400" alt="A tall green gift box with a gold ribbon and bow" />
+								<span class="advent__download" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg></span>
+							</div>
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">4 December</span> <span>Paris</span> <span>Friday · A gift behind the door</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--advent">
+							<img src="img/advent/door-3.webp" width="600" height="750" alt="An advent calendar door: New York at Christmas, Thursday, 3 December" />
+							<div class="advent">
+								<img class="advent__gift" src="img/advent/gift-3.svg" width="400" height="400" alt="A cranberry gift box with a small aqua one stacked on top" />
+								<span class="advent__download" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg></span>
+							</div>
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">3 December</span> <span>New York</span> <span>Thursday · A gift behind the door</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--advent">
+							<img src="img/advent/door-15.webp" width="600" height="750" alt="An advent calendar door: Kyiv on a winter night, Tuesday, 15 December" />
+							<div class="advent">
+								<img class="advent__gift" src="img/advent/gift-15.svg" width="400" height="400" alt="A midnight blue gift bag with gold rope handles and tissue paper peeking out" />
+								<span class="advent__download" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg></span>
+							</div>
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">15 December</span> <span>Kyiv</span> <span>Tuesday · A gift behind the door</span></figcaption>
+					</figure>
+				</li>
+				<!-- Old wallpaper: three papers on each wall, peeled off one after the other down to the plaster, the newest last here (js/walls.js: data-paper, a paper's back; data-name and data-year, what its caption says while it's on top) -->
+				<li class="grid__row"><h3 class="grid__heading">Old wallpaper, keep peeling</h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--wall">
+							<div class="wall__sheet" data-name="The dog, by Rosa" data-year="1931 · Wax crayon on plaster" aria-hidden="true"><img src="img/walls/wall-1.webp" width="800" height="1000" alt="Bare plaster: the front of a dog drawn in crayon: a big smiling face, brown ears, a blue collar and two legs" /><span class="wall__drawing" style="background-image: url(img/walls/drawing-1.webp)"></span></div>
+							<div class="wall__sheet" data-paper="#cdb88b" data-name="Cherries on gingham" data-year="1936 · Machine-printed paper" aria-hidden="true"><img src="img/walls/kitchen-1936.webp" width="800" height="1000" alt="Wallpaper: pairs of cherries on a pale green gingham" /></div>
+							<div class="wall__sheet" data-paper="#dccda6" data-name="Boomerangs, mint" data-year="1957 · Machine-printed paper" aria-hidden="true"><img src="img/walls/kitchen-1957.webp" width="800" height="1000" alt="Wallpaper: coral, yellow and white boomerangs and starbursts on mint" /></div>
+							<div class="wall__sheet" data-paper="#e6dcc4" data-name="Rings in rust and mustard" data-year="1974 · Washable vinyl"><img src="img/walls/kitchen-1974.webp" width="800" height="1000" alt="Wallpaper: rounded squares in rings of brown, orange and mustard" /></div>
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Kitchen</span> <span>Rings in rust and mustard</span> <span>1974 · Washable vinyl</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--wall">
+							<div class="wall__sheet" data-name="More dog" data-year="1931 · Wax crayon on plaster" aria-hidden="true"><img src="img/walls/wall-2.webp" width="800" height="1000" alt="Bare plaster: the dog’s long spotted back, under a sun" /><span class="wall__drawing" style="background-image: url(img/walls/drawing-2.webp)"></span></div>
+							<div class="wall__sheet" data-paper="#c8b182" data-name="Fans, bottle green" data-year="1932 · Block-printed paper" aria-hidden="true"><img src="img/walls/hall-1932.webp" width="800" height="1000" alt="Wallpaper: rows of gold fans on dark green" /></div>
+							<div class="wall__sheet" data-paper="#e0d2ae" data-name="Heatwave" data-year="1969 · Foil-backed paper" aria-hidden="true"><img src="img/walls/hall-1969.webp" width="800" height="1000" alt="Wallpaper: wide waves of magenta, orange and yellow" /></div>
+							<div class="wall__sheet" data-paper="#efe9dc" data-name="Party shapes, pink" data-year="1988 · Vinyl"><img src="img/walls/hall-1988.webp" width="800" height="1000" alt="Wallpaper: zigzags, striped triangles and dots on pink" /></div>
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Hall</span> <span>Party shapes, pink</span> <span>1988 · Vinyl</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--wall">
+							<div class="wall__sheet" data-name="Extra legs, so he doesn’t sag" data-year="1931 · Wax crayon on plaster" aria-hidden="true"><img src="img/walls/wall-3.webp" width="800" height="1000" alt="Bare plaster: the dog’s middle, with four more legs and a blue flower between them" /><span class="wall__drawing" style="background-image: url(img/walls/drawing-3.webp)"></span></div>
+							<div class="wall__sheet" data-paper="#cdb88b" data-name="A goose on every step" data-year="1938 · Machine-printed paper" aria-hidden="true"><img src="img/walls/bedroom-1938.webp" width="800" height="1000" alt="Wallpaper: rows of white geese in blue bows" /></div>
+							<div class="wall__sheet" data-paper="#dccda6" data-name="Kite weather" data-year="1961 · Machine-printed paper" aria-hidden="true"><img src="img/walls/bedroom-1961.webp" width="800" height="1000" alt="Wallpaper: kites on pale blue, a paler patch where a picture hung" /></div>
+							<div class="wall__sheet" data-paper="#f0ebe0" data-name="Goodnight" data-year="1996 · Paste-the-wall paper"><img src="img/walls/bedroom-1996.webp" width="800" height="1000" alt="Wallpaper: sleepy moons, stars and clouds on navy" /></div>
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Small bedroom</span> <span>Goodnight</span> <span>1996 · Paste-the-wall paper</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--wall">
+							<div class="wall__sheet" data-name="Still the dog, and a bird" data-year="1931 · Wax crayon on plaster" aria-hidden="true"><img src="img/walls/wall-4.webp" width="800" height="1000" alt="Bare plaster: more of the dog, a blue bird riding on its back" /><span class="wall__drawing" style="background-image: url(img/walls/drawing-4.webp)"></span></div>
+							<div class="wall__sheet" data-paper="#c4ab7a" data-name="Roses and stripes" data-year="1932 · Block-printed paper" aria-hidden="true"><img src="img/walls/living-1932.webp" width="800" height="1000" alt="Wallpaper: dusty roses on beige stripes, a paler patch where a picture hung" /></div>
+							<div class="wall__sheet" data-paper="#e0d2ae" data-name="Ogee, avocado" data-year="1971 · Washable vinyl" aria-hidden="true"><img src="img/walls/living-1971.webp" width="800" height="1000" alt="Wallpaper: tall curved shapes in avocado, gold and aubergine, a daisy in each" /></div>
+							<div class="wall__sheet" data-paper="#f3efe6" data-name="The feature wall" data-year="2007 · Non-woven paper"><img src="img/walls/living-2007.webp" width="800" height="1000" alt="Wallpaper: huge cream dandelion clocks on red" /></div>
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Living room</span> <span>The feature wall</span> <span>2007 · Non-woven paper</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--wall">
+							<div class="wall__sheet" data-name="The end of the dog" data-year="1931 · Wax crayon on plaster" aria-hidden="true"><img src="img/walls/wall-5.webp" width="800" height="1000" alt="Bare plaster: the dog’s back legs and its tail in the air, signed Rosa, the S the wrong way round" /><span class="wall__drawing" style="background-image: url(img/walls/drawing-5.webp)"></span></div>
+							<div class="wall__sheet" data-paper="#cdb88b" data-name="Waves" data-year="1935 · Varnished paper" aria-hidden="true"><img src="img/walls/bathroom-1935.webp" width="800" height="1000" alt="Wallpaper: blue waves in overlapping arches" /></div>
+							<div class="wall__sheet" data-paper="#dccda6" data-name="One fish has doubts" data-year="1965 · Washable paper" aria-hidden="true"><img src="img/walls/bathroom-1965.webp" width="800" height="1000" alt="Wallpaper: rows of striped fish swimming left, and one white one swimming right" /></div>
+							<div class="wall__sheet" data-paper="#efe9dc" data-name="Seashells, peach" data-year="1984 · Vinyl"><img src="img/walls/bathroom-1984.webp" width="800" height="1000" alt="Wallpaper: peach and aqua seashells" /></div>
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Bathroom</span> <span>Seashells, peach</span> <span>1984 · Vinyl</span></figcaption>
+					</figure>
+				</li>
+				<!-- Security seals in holographic foil, which stays on the page in letters (data-back: the foil's map, its lines and those letters) -->
+				<li class="grid__row"><h3 class="grid__heading">Do not peel</h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout"><img src="img/seals/warranty.webp" data-back="img/seals/warranty-foil.webp" width="800" height="1000" alt="A round holographic seal with a wavy edge: Warranty void if removed. Yes, we can tell. Under it, the word Void, over and over" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Warranty</span> <span>Valid until you got here</span> <span>Holographic foil · 40&nbsp;mm round</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout"><img src="img/seals/tape.webp" data-back="img/seals/tape-foil.webp" width="800" height="1000" alt="A holographic label with a padlock: Sealed for your protection. Under it, the word Opened, over and over" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Safety seal</span> <span>Safe from everyone but you</span> <span>Holographic foil · 28&nbsp;×&nbsp;40&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout"><img src="img/seals/burst.webp" data-back="img/seals/burst-foil.webp" width="800" height="1000" alt="A holographic starburst seal: Do not peel. Under it, the words What did we say, over and over" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">A simple request</span> <span>Three words, in large type</span> <span>Holographic foil · 40&nbsp;mm round</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout"><img src="img/seals/genuine.webp" data-back="img/seals/genuine-foil.webp" width="800" height="1000" alt="An oval holographic seal with a tick: Genuine, 100% authentic security seal. Under it, the words Probably genuine, over and over" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Authenticity</span> <span>Certified by whoever printed it</span> <span>Holographic foil · 30&nbsp;×&nbsp;40&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout"><img src="img/seals/nothing.webp" data-back="img/seals/nothing-foil.webp" width="800" height="1000" alt="A holographic label with an eye: Nothing to see under here. Under it, the words See? Nothing, over and over" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Move along</span> <span>It did tell you</span> <span>Holographic foil · 32&nbsp;×&nbsp;38&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<!-- Clear plastic things on a lit panel, under polarising film, their stress seen through it (data-back: its map); without it, its picture (js/plastic.js: data-bare, what its caption says then) -->
+				<li class="grid__row"><h3 class="grid__heading">Better with the film on <span class="grid__credit grid__hint">press one to put it back</span></h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/plastic/fork.webp" data-back="img/plastic/fork-map.webp" width="800" height="1000" alt="A clear plastic fork on a lit white panel. Through the film: rainbow bands on black" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Fork</span> <span data-bare="Just a fork">Glows under pressure</span> <span>Clear polystyrene · 17&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/plastic/square.webp" data-back="img/plastic/square-map.webp" width="800" height="1000" alt="A clear plastic set square with a ruler along two sides. Through the film: rainbow bands round its corners, on black" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Set square</span> <span data-bare="60 degrees, no surprises">Every angle a colour</span> <span>Clear acrylic · 18&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/plastic/lid.webp" data-back="img/plastic/lid-map.webp" width="800" height="1000" alt="A clear plastic cup lid: Caution, may contain coffee. Through the film: rings of rainbow, on black" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Cup lid</span> <span data-bare="Goes on a coffee">A small galaxy</span> <span>Clear polystyrene · 9&nbsp;cm round</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/plastic/cassette.webp" data-back="img/plastic/cassette-map.webp" width="800" height="1000" alt="A clear plastic cassette: Songs from the bus, 60 minutes. Through the film: rainbow bands round its reels, on black" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Cassette</span> <span data-bare="No tape in it either">Side A, in colour</span> <span>Clear polystyrene · 10&nbsp;×&nbsp;6.4&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/plastic/comb.webp" data-back="img/plastic/comb-map.webp" width="800" height="1000" alt="A clear plastic comb marked Unbreakable. Through the film: a rainbow across its teeth, on black" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Comb</span> <span data-bare="Missing one owner">More stressed than it looks</span> <span>Clear acrylic · 15&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<!-- Instant pictures: the sheet over each is peeled off its print (js/instant.js: data-instant, the seconds it needs; data-photo and data-alt, the print) -->
+				<li class="grid__row"><h3 class="grid__heading">Wait for it <span class="grid__credit grid__hint">press one to take another</span></h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--instant" data-instant="5" data-photo="img/instant/hill.webp" data-alt="A figure standing on a hill red with flowers, clouds behind it"><img src="img/instant/hill-sheet.webp" width="800" height="1000" alt="A paper sheet: Wait 5 seconds, then peel" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Red hill</span> <span data-clock>5 seconds</span> <span>Instant film, the quick one</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--instant" data-instant="10" data-photo="img/instant/lamps.webp" data-alt="Three lampshades standing in the sea, lit"><img src="img/instant/lamps-sheet.webp" width="800" height="1000" alt="A paper sheet: Wait 10 seconds, then peel" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Lamps at sea</span> <span data-clock>10 seconds</span> <span>Instant film, for grey days</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--instant" data-instant="20" data-photo="img/instant/dog.webp" data-alt="A white dog sitting at a table with a white cloth, a bowl of plums and a vase of dried flowers"><img src="img/instant/dog-sheet.webp" width="800" height="1000" alt="A paper sheet: Wait 20 seconds, then peel" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Guest for dinner</span> <span data-clock>20 seconds</span> <span>Instant film, with flash</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--instant" data-instant="30" data-photo="img/instant/van.webp" data-alt="A white open car under a palm tree at dusk, both reflected in water"><img src="img/instant/van-sheet.webp" width="800" height="1000" alt="A paper sheet: Wait 30 seconds, then peel" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Low tide, parked</span> <span data-clock>30 seconds</span> <span>Instant film, for the evening</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--instant" data-instant="60" data-photo="img/instant/horse.webp" data-alt="A horse in the dark, a tall white light behind it and a line of fire on the horizon"><img src="img/instant/horse-sheet.webp" width="800" height="1000" alt="A paper sheet: Wait 60 seconds, then peel" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Night shift</span> <span data-clock>60 seconds</span> <span>Instant film, go and make a coffee</span></figcaption>
+					</figure>
+				</li>
+				<!-- Dry transfer lettering: rubbed down, it stays on the page (data-back: its letters, and what's printed on the sheet; js/lettering.js: data-some and data-all, what its caption says once it's off) -->
+				<li class="grid__row"><h3 class="grid__heading">Rub, then peel <span class="grid__credit grid__hint">press one for a new sheet</span></h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/letters/unfinished.webp" data-back="img/letters/unfinished-map.webp" width="800" height="1000" alt="The word unfinished, in four lines" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Unfinished</span> <span data-some="Told you" data-all="Finished, for once">Up to you</span> <span>Dry transfer · White</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/letters/ands.webp" data-back="img/letters/ands-map.webp" width="800" height="1000" alt="Seven ampersands, each in another typeface" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Ampersands</span> <span data-some="And that’s it?" data-all="And they all stayed">And, and, and</span> <span>Dry transfer · Orange</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/letters/arrows.webp" data-back="img/letters/arrows-map.webp" width="800" height="1000" alt="Seven arrows, straight, bent and looped, every way" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Arrows</span> <span data-some="Lost its way" data-all="Good luck out there">For pointing things out</span> <span>Dry transfer · Yellow</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/letters/people.webp" data-back="img/letters/people-map.webp" width="800" height="1000" alt="Small figures as on an architect’s drawing: people walking, waving, one under an umbrella, two dogs and a tree" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Small people</span> <span data-some="Not everyone made it" data-all="Everybody’s here">Handle with care</span> <span>Dry transfer · White</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/letters/points.webp" data-back="img/letters/points-map.webp" width="800" height="1000" alt="A question mark, an exclamation mark, a semicolon, a comma, an asterisk and quotation marks" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Punctuation</span> <span data-some="A partial stop" data-all="Full stop">For long emails</span> <span>Dry transfer · Pink</span></figcaption>
+					</figure>
+				</li>
+				<!-- Paint squashed under a clear sheet, pulled apart (js/paint.js: data-seen, what its caption says it looks like then) -->
+				<li class="grid__row"><h3 class="grid__heading">No two the same <span class="grid__credit grid__hint">press one to squash it again</span></h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/paint/vermilion.webp" width="800" height="1000" alt="A blob of red and orange paint, squashed flat" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Vermilion</span> <span data-seen>What do you see?</span> <span>Acrylic, too much of it</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/paint/blue.webp" width="800" height="1000" alt="A blob of two blues, squashed flat" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Ultramarine</span> <span data-seen>What do you see?</span> <span>Acrylic, with some sky</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/paint/green.webp" width="800" height="1000" alt="A blob of green and yellow paint, squashed flat" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Sap green</span> <span data-seen>What do you see?</span> <span>Acrylic, with lemon</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/paint/pink.webp" width="800" height="1000" alt="A blob of pink paint with a little yellow, squashed flat" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Rose</span> <span data-seen>What do you see?</span> <span>Acrylic, straight from the tube</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item"><img src="img/paint/white.webp" width="800" height="1000" alt="A blob of white and violet paint, squashed flat" /></div>
+						<figcaption class="grid__caption"><span class="grid__title">Titanium white</span> <span data-seen>What do you see?</span> <span>Acrylic, and a drop of violet</span></figcaption>
+					</figure>
+				</li>
+				<!-- Posters taped to a bedroom wall: each a cut-out with its tape, on its back (data-back) the magazine's other side and what came off the wall with it, the wall behind it -->
+				<li class="grid__row"><h3 class="grid__heading">My room, 1995</h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--poster">
+							<img src="img/bands/red-hot-chili-peppers.webp" data-back="img/bands/red-hot-chili-peppers-back.webp" width="800" height="1000" alt="A psychedelic poster of three dancing chillies, one in a tube sock. Red Hot Chili Peppers, One Hot Minute, 1995" />
+							<img class="poster" src="img/bands/red-hot-chili-peppers-wall.webp" width="800" height="1000" alt="The wall behind it, its green paint and some of the plaster gone with the poster" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Red Hot Chili Peppers</span> <span>One Hot Minute</span> <span>1995 · Funk rock · 42&nbsp;×&nbsp;54&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--poster">
+							<img src="img/bands/rage-against-the-machine.webp" data-back="img/bands/rage-against-the-machine-back.webp" width="800" height="1000" alt="A red, black and cream poster of a loudhailer, its letters in stencil. Rage Against the Machine" />
+							<img class="poster" src="img/bands/rage-against-the-machine-wall.webp" width="800" height="1000" alt="The wall behind it, its pink paint and some of the plaster gone with the poster" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Rage Against the Machine</span> <span>Riffs and political urgency</span> <span>1990s · Rap metal · 42&nbsp;×&nbsp;54&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--poster">
+							<img src="img/bands/nine-inch-nails.webp" data-back="img/bands/nine-inch-nails-back.webp" width="800" height="1000" alt="A corroded grey poster with nine rusty nails going down in a spiral. Nine Inch Nails, The Downward Spiral, 1994" />
+							<img class="poster" src="img/bands/nine-inch-nails-wall.webp" width="800" height="1000" alt="The wall behind it, its purple paint and some of the plaster gone with the poster" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Nine Inch Nails</span> <span>The Downward Spiral</span> <span>1994 · Industrial rock · 42&nbsp;×&nbsp;54&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--poster">
+							<img src="img/bands/metallica.webp" data-back="img/bands/metallica-back.webp" width="800" height="1000" alt="A blue poster of a chrome guitar over a stadium crowd at night. Metallica, stadium metal, the 1990s" />
+							<img class="poster" src="img/bands/metallica-wall.webp" width="800" height="1000" alt="The wall behind it, its yellow paint and some of the plaster gone with the poster" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Metallica</span> <span>Thrash, stadium size</span> <span>1990s · Thrash metal · 42&nbsp;×&nbsp;54&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--poster">
+							<img src="img/bands/pantera.webp" data-back="img/bands/pantera-back.webp" width="800" height="1000" alt="A poster of steel clawed open, a snarling black panther behind it. Pantera, Vulgar Display of Power, 1992" />
+							<img class="poster" src="img/bands/pantera-wall.webp" width="800" height="1000" alt="The wall behind it, its blue paint and some of the plaster gone with the poster" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Pantera</span> <span>Vulgar Display of Power</span> <span>1992 · Groove metal · 42&nbsp;×&nbsp;54&nbsp;cm</span></figcaption>
+					</figure>
+				</li>
+				<!-- Plasters: each peeled off as a sticker is, taken anywhere, its pad on its back (data-back), on skin drawn under it (js/skin.js: data-skin, its map and its wound) -->
+				<li class="grid__row"><h3 class="grid__heading">Plasters, just for fun <span class="grid__credit">inspired by <a href="https://ripitoff.robertborghesi.is/">Just rip it off</a> by <a href="https://x.com/dghez_/status/2125969589440012452">Robert Borghesi</a></span></h3></li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--plaster" data-skin="light" data-skin-map="img/plasters/1-skin.png" data-skin-wound="img/plasters/1-wound.webp">
+							<img src="img/plasters/1.webp" data-back="img/plasters/1-back.webp" width="800" height="1000" alt="A tan fabric plaster with a gauze pad; under it, hairy skin and a healing paper cut" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Paper cut</span> <span>Fabric strip</span> <span>2026 · Woven fabric, gauze pad · 19&nbsp;×&nbsp;72&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--plaster" data-skin="deep" data-skin-map="img/plasters/2-skin.png" data-skin-wound="img/plasters/2-wound.webp">
+							<img src="img/plasters/2.webp" data-back="img/plasters/2-back.webp" width="800" height="1000" alt="A deep brown fabric plaster with a gauze pad; under it, deep brown skin and a small seven-shaped scrape" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Caught on a corner</span> <span>Fabric strip, deep brown</span> <span>2026 · Woven fabric, gauze pad · 19&nbsp;×&nbsp;72&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--plaster" data-skin="fair" data-skin-map="img/plasters/3-skin.png" data-skin-wound="img/plasters/3-wound.webp">
+							<img src="img/plasters/3.webp" data-back="img/plasters/3-back.webp" width="800" height="1000" alt="A pale yellow plaster printed with red and blue stars and green dots; under it, a child’s freckled skin and a graze" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Scrolled too fast</span> <span>Kids’ strip, stars</span> <span>2026 · Printed plastic, gauze pad · 25&nbsp;×&nbsp;68&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--plaster" data-skin="tan" data-skin-map="img/plasters/4-skin.png" data-skin-wound="img/plasters/4-wound.webp">
+							<img src="img/plasters/4.webp" data-back="img/plasters/4-back.webp" width="800" height="1000" alt="A square white patch with a gauze pad; under it, hairy skin, a scab and a graze trailing from it" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Dragged and dropped</span> <span>Square patch</span> <span>2026 · Non-woven fabric, gauze pad · 50&nbsp;×&nbsp;50&nbsp;mm</span></figcaption>
+					</figure>
+				</li>
+				<li class="grid__entry">
+					<figure class="grid__figure">
+						<div class="grid__item grid__item--cutout grid__item--plaster" data-skin="olive" data-skin-map="img/plasters/5-skin.png" data-skin-wound="img/plasters/5-wound.webp">
+							<img src="img/plasters/5.webp" data-back="img/plasters/5-back.webp" width="800" height="1000" alt="A round tan fabric plaster with a round gauze pad; under it, skin and three pinpricks" />
+						</div>
+						<figcaption class="grid__caption"><span class="grid__title">Pinprick</span> <span>Round spot</span> <span>2026 · Woven fabric, gauze pad · 22&nbsp;mm round</span></figcaption>
+					</figure>
+				</li>
+			</ul>
+		</main>
+
+		<!-- Small pictures, each a sticker to peel off and move (js/footer.js) -->
+		<section class="stamps" data-drag-drop>
+			<h2 class="stamps__title">Drag and drop</h2>
+			<div class="stamps__word">
+				<img src="img/small/1.webp" width="600" height="600" alt="A round sticker of a green coiled sculpture" />
+				<img src="img/small/2.webp" width="480" height="620" alt="An arched sticker of a blue sculpture of stacked spheres" />
+				<img src="img/small/3.webp" width="560" height="560" alt="A rounded square sticker of a twisting pastel tower" />
+				<img src="img/small/4.webp" width="480" height="620" alt="An oval sticker of yellow and pink loops" />
+				<img src="img/small/5.webp" width="600" height="600" alt="A scalloped sticker of a soft yellow sculpture" />
+			</div>
+		</section>
+
+		<!-- A word as one sticker, taken anywhere and peeled the way it's pulled (js/peelword.js) -->
+		<footer class="peelword" data-peel-word data-corner="none">
+			<h2 class="peelword__title">Peel off</h2>
+			<div class="peelword__word" role="img" aria-label="Swell"></div>
+			<button class="peelword__peel" type="button">Peel off the word</button>
+		</footer>
+
+		<!-- The film being peeled, drawn over the grid -->
+		<canvas class="grid-films" aria-hidden="true"></canvas>
+
+		<!--script src="https://tympanus.net/codrops/adpacks/cda_sponsor.js"></script-->
+		<script src="js/gsap.min.js"></script>
+		<script type="module" src="js/filmGrid.js"></script>
+		<script type="module" src="js/footer.js"></script>
+		<script type="module" src="js/peelword.js"></script>
+		<script type="module" src="js/sound.js"></script>
+	</body>
+</html>

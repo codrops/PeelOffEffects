@@ -1,0 +1,488 @@
+/* A grid of pictures, each under its own protective film (js/filmGrid.js) */
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* (the films' canvases reach past the pictures at the sides) */
+main {
+	overflow-x: clip;
+}
+
+.grid {
+	--columns: 2;
+	--gap: var(--s-30);
+	--row-gap: calc(var(--s-15) * 1.5);
+	display: grid;
+	grid-template-columns: repeat(var(--columns), 1fr);
+	justify-content: start;
+	gap: var(--gap);
+	margin: 0;
+	padding: calc(var(--s-60) * 2.5) var(--margin) var(--s-60);
+	list-style: none;
+}
+
+/* Widths in steps of 4 px, so the pictures (4:5) are whole pixels wide and high, and whole lines and row
+   gaps, so they start on one: between pixels, one would shift a little as its film is taken, or show a line
+   of light along its edge */
+@supports (width: round(down, 1px, 1px)) {
+	.grid {
+		--row-gap: round(var(--s-15) * 1.5, 1px);
+		line-height: round(1.4em, 1px);
+		grid-template-columns: repeat(var(--columns), round(down, (100% - (var(--columns) - 1) * var(--gap)) / var(--columns), 4px));
+	}
+}
+
+/* a row of five per look, under its title; on a phone, two across */
+@media (min-width: 53em) {
+	.grid {
+		--columns: 5;
+		--gap: calc(var(--s-15) * 3);
+		padding: calc(var(--s-60) * 3) calc(var(--s-60) * 2) var(--s-60);
+	}
+}
+
+/* each look's title, over its row, from its first picture's left edge (a row of its own, so the
+   pictures after it start a row too, on a phone as well) */
+.grid__row {
+	grid-column: 1 / -1;
+	margin-bottom: calc(var(--row-gap) - var(--gap));
+}
+
+/* (the rows a little further apart than their pictures) */
+.grid__row:not(:first-child) {
+	margin-top: var(--s-60);
+}
+
+.grid__heading {
+	margin: 0;
+	font: inherit;
+	font-weight: 500;
+	color: var(--color-strong);
+}
+
+/* after a row's title, what inspired it */
+.grid__credit {
+	font-weight: 400;
+	color: var(--color-text);
+}
+
+.grid__credit a {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.grid__entry,
+.grid__figure {
+	margin: 0;
+}
+
+/* the picture, filling its column (its film over it, js/filmGrid.js) */
+.grid__item {
+	position: relative;
+}
+
+/* under it, its made-up caption: title, artist, and year, medium and size */
+.grid__caption {
+	display: flex;
+	flex-direction: column;
+	margin-top: var(--s-15);
+}
+
+.grid__title {
+	margin-bottom: 5px;
+	color: var(--color-strong);
+	font-weight: 500;
+}
+
+/* Its film's flap hanging over the neighbours (js/filmGrid.js,
+   updateHaze()): above them, so its haze blurs them too */
+.grid__item.is-lifted {
+	z-index: 1;
+}
+
+.grid__item img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* A sticker in an album, a poster on a wall: its picture is the sticker, or the poster; behind it, in
+   the item, its empty slot, or the wall */
+.grid__item--album,
+.grid__item--poster {
+	isolation: isolate;
+}
+
+.grid__item .album,
+.grid__item .poster {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+}
+
+/* An advent calendar door: its picture is the door, peeled off as the first row's are;
+   behind it, in the item, what it hides: a gift in a dark little room, and a download button, only for
+   show (it does nothing) */
+.grid__item--advent {
+	isolation: isolate;
+}
+
+.advent {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	display: grid;
+	place-items: center;
+	background: radial-gradient(circle at 50% 42%, #221c16, #0d0a08 72%);
+	box-shadow: inset 0 6px 18px rgb(0 0 0 / 70%);
+}
+
+.grid__item .advent__gift {
+	width: 78%;
+}
+
+.advent__download {
+	position: absolute;
+	right: var(--s-15);
+	bottom: var(--s-15);
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border: 1px solid rgb(255 255 255 / 25%);
+	border-radius: 8px;
+	color: var(--color-strong);
+	background: rgb(255 255 255 / 6%);
+	transition: background-color 0.3s, border-color 0.3s;
+}
+
+.advent__download:hover {
+	border-color: rgb(255 255 255 / 55%);
+	background: rgb(255 255 255 / 14%);
+}
+
+.advent__download svg {
+	width: 18px;
+	height: 18px;
+}
+
+/* A plaster: its picture is the plaster, peeled off as a sticker is; behind it, in the
+   item, the skin it's stuck on, only under it (js/skin.js) */
+.grid__item--plaster {
+	isolation: isolate;
+}
+
+.plaster__skin {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+}
+
+/* Old wallpaper (js/walls.js): the wall and the papers on it, one over the other, each paper with its
+   own film; what a paper left on the one under it (.wall__left) */
+.grid__item--wall {
+	aspect-ratio: 4 / 5;
+	isolation: isolate;
+}
+
+.wall__sheet {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.wall__sheet .grid-film:not(.is-off, .is-covered) {
+	pointer-events: auto;
+}
+
+.wall__left {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+/* the drawing on the bare wall, four frames of it one over the other, the first shown; once every wall
+   is bare, they play */
+.wall__drawing {
+	position: absolute;
+	inset: 0;
+	background-size: 100% 400%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.is-awake .wall__drawing {
+		animation: wall-drawing 0.64s steps(4, jump-none) infinite;
+	}
+}
+
+@keyframes wall-drawing {
+	to { background-position: 0 100%; }
+}
+
+/* An instant picture's print, behind its sheet (js/instant.js) */
+.grid__item--instant {
+	isolation: isolate;
+}
+
+.instant__print {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+}
+
+/* Without its sheet: a button that lays it back down, or a new one (js/again.js) */
+.again {
+	position: absolute;
+	inset: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.again:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 4px;
+}
+
+/* after a row's title, what else can be done there, once it can */
+.grid__hint {
+	opacity: 0;
+	transition: opacity 0.6s;
+}
+
+.grid__hint.is-shown {
+	opacity: 1;
+}
+
+/* A cut-out (a sticker, a postage stamp: js/shape.js), a little thick, so a
+   hairline of shadow under it */
+.grid__item--cutout img {
+	filter: drop-shadow(0 0.7px 0.8px rgb(20 22 40 / 30%));
+}
+
+.grid__item .poster {
+	filter: none;
+}
+
+/* The canvas a film being pulled is drawn on, over the grid and under the
+   frame (sized by js/filmGrid.js) */
+.grid-films {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 2;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* Over each item: takes the pointer while its film is on, and holds its
+   haze layers (css/film.css). A swipe on it still scrolls the page; the
+   corner takes the pointer for itself. */
+.grid-film {
+	position: absolute;
+	inset: 0;
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+/* The film at rest, what's seen through it included (js/filmGrid.js,
+   drawRest()): 48 px bigger than the picture all round (MARGIN), for its
+   corner's shadow. The layers below are for a film that's being pulled. */
+.grid-film__rest {
+	position: absolute;
+	top: -48px;
+	left: -48px;
+	pointer-events: none;
+}
+
+.grid-film.is-loose .grid-film__rest {
+	display: none;
+}
+
+/* Its curl and flap haze start out of the page: put in only while they
+   have an outline (js/filmGrid.js, updateHaze()) */
+.grid-film .film__haze--curl,
+.grid-film .film__haze--flap {
+	display: none;
+}
+/* The picture under the stuck film, made once (js/filmGrid.js, bake()) and
+   clipped to the stuck film's outline; it stands in for the stuck haze */
+.grid-film__soft {
+	display: none;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+.grid.is-baked .grid-film__soft {
+	display: block;
+}
+.grid.is-baked .film__haze--stuck {
+	display: none;
+}
+/* The same, more blurred, under the curl and the flap while the flap stays
+   on its own picture (updateHaze()) */
+.grid-film__deep {
+	display: none;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+/* A tinted film: its colour multiplied over the picture, under the
+   stuck film and the curl (their outlines from updateHaze()). Only where
+   no baked copy carries the tint: without canvas filters, and under a curl
+   blurred live. */
+.grid-film__tint {
+	display: none;
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	width: 100%;
+	height: 100%;
+	background: var(--film-tint, #fff);
+	mix-blend-mode: multiply;
+}
+/* The curl's and the flap's layers are sized to what they cover
+   (updateHaze()); the flap's can reach past the item */
+.grid-film .film__haze--curl,
+.grid-film .film__haze--flap,
+.grid-film__tint {
+	right: auto;
+	bottom: auto;
+}
+.grid-film.is-tinted .grid-film__tint {
+	display: block;
+}
+/* A film of a solid colour (solid): its colour over the picture,
+   where the film is stuck, and under the flap. The curl's and the flap's
+   own is drawn in js/filmCore.js. */
+.grid-film__cover {
+	display: none;
+	position: absolute;
+	inset: -1px; /* its outline can reach past the picture's edges */
+	pointer-events: none;
+	background: var(--film-cover);
+	opacity: var(--film-cover-opacity, 1);
+}
+
+.grid-film.is-solid .grid-film__cover {
+	display: block;
+}
+
+/* at rest, they're all in .grid-film__rest */
+.grid.is-baked .grid-film:not(.is-loose) > :is(.grid-film__soft, .grid-film__deep, .grid-film__tint, .grid-film__cover, .film__haze) {
+	display: none !important;
+}
+
+/* opaque: nothing of the picture shows through it */
+.grid-film.is-opaque .grid-film__soft,
+.grid-film.is-opaque .grid-film__tint,
+.grid-film.is-opaque .film__haze--stuck {
+	display: none;
+}
+
+/* A stamp, the picture itself peeled off (or torn): no layers, its picture
+   is the page's, clipped where it's lifted (js/filmGrid.js, clipPicture()) */
+.grid-film.is-stamp > :is(.grid-film__soft, .grid-film__deep, .grid-film__tint, .grid-film__cover, .film__haze) {
+	display: none !important;
+}
+
+/* Lettering: a burnisher to rub it down with, its tip where it rubs; on its corner, the hand */
+.grid-film.is-lettering {
+	cursor: url(../img/letters/burnisher.svg) 5 27, crosshair;
+}
+
+.grid-film.is-grab {
+	cursor: grab;
+}
+
+.grid-film.is-dragging {
+	cursor: grabbing;
+}
+
+/* A torn picture: a crosshair to tear it with, and taken up to REACH (5 px, js/filmGrid.js) past its
+   edge, over which this reaches */
+.grid-film.is-torn,
+.grid-film.is-torn * {
+	cursor: crosshair;
+}
+
+.grid-film__reach {
+	display: none;
+	position: absolute;
+	inset: -5px;
+	touch-action: pan-y;
+}
+
+.grid-film.is-torn .grid-film__reach {
+	display: block;
+}
+
+.grid-film.is-off {
+	pointer-events: none;
+}
+
+.grid-film__corner {
+	position: absolute;
+	width: 70px;
+	height: 70px;
+	touch-action: none;
+}
+
+[data-corner="0"] .grid-film__corner { top: 0; left: 0; }
+[data-corner="1"] .grid-film__corner { top: 0; right: 0; }
+[data-corner="2"] .grid-film__corner { bottom: 0; left: 0; }
+[data-corner="3"] .grid-film__corner { right: 0; bottom: 0; }
+/* taken anywhere (no corner): a sideways drag on the picture peels it, an
+   up or down one scrolls */
+[data-corner="anywhere"] .grid-film__corner { display: none; }
+
+/* torn: where the tear starts, on the edge (a free tear not started is
+   taken anywhere) */
+[data-corner="tear"] .grid-film__corner { top: clamp(0px, var(--tip-y) - 35px, 100% - 70px); left: clamp(0px, var(--tip-x) - 35px, 100% - 70px); }
+
+/* a sticker: from the point of its outline nearest the corner */
+[data-corner="cut"] .grid-film__corner { top: calc(var(--tip-y) - 35px); left: calc(var(--tip-x) - 35px); }
+
+/* Keyboard and screen readers: peels an item's film without dragging. */
+.grid-film__peel {
+	position: absolute;
+	top: 0;
+	left: 0;
+	clip-path: inset(50%);
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.grid-film__peel:focus-visible {
+	clip-path: none;
+	width: auto;
+	height: auto;
+	top: var(--s-15);
+	left: var(--s-15);
+	padding: 9px 14px;
+	border-radius: 10px;
+	background: #fff;
+	color: #000;
+	font: inherit;
+}

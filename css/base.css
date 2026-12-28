@@ -1,0 +1,251 @@
+*,
+*::after,
+*::before {
+	box-sizing: border-box;
+}
+
+:root {
+	/* 15px at the browser default, still scales with the visitor's font size setting */
+	font-size: 93.75%;
+	/* a black page: the browser's own controls dark too */
+	color-scheme: dark;
+	--color-text: rgb(255 255 255 / 55%);
+	--color-strong: #fff;
+	--color-bg: #000;
+	--color-link: rgb(255 255 255 / 70%);
+	--color-link-hover: #fff;
+	/* Instrument Sans (Google Fonts, display=block, so nothing jumps from a fallback font) */
+	--font: 'Instrument Sans', sans-serif;
+	/* a 15px spacing scale: 15, 30, 60, 90, 120 */
+	--s-15: 15px;
+	--s-30: 30px;
+	--s-60: 60px;
+	--margin: var(--s-30);
+	/* The frame's frosted glass: dark, under light text. Each panel grows round its text by --glass-pad,
+	   and the frame moves out by as much, so the text stays where it was. */
+	--glass: rgb(20 20 20 / 62%);
+	--glass-edge: rgb(255 255 255 / 10%);
+	--glass-pad-y: 9px;
+	--glass-pad-x: 14px;
+}
+
+body {
+	margin: 0;
+	color: var(--color-text);
+	background-color: var(--color-bg);
+	font-family: var(--font);
+	font-weight: 400;
+	/* 13px */
+	font-size: 0.8667rem;
+	line-height: 1.4;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Add the class "loading" to the body and remove it with JS once the pictures are ready */
+@media (scripting: enabled) {
+	.loading {
+		&::before,
+		&::after {
+			content: '';
+			position: fixed;
+			z-index: 10000;
+		}
+
+		&::before {
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: var(--color-bg);
+		}
+
+		&::after {
+			top: 50%;
+			left: 50%;
+			width: 100px;
+			height: 1px;
+			margin: 0 0 0 -50px;
+			background: var(--color-link);
+			animation: loaderAnim 1.5s ease-in-out infinite alternate forwards;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.loading::after {
+		animation: none;
+	}
+}
+
+@keyframes loaderAnim {
+	0% {
+		transform: scaleX(0);
+		transform-origin: 0% 50%;
+	}
+
+	50% {
+		transform: scaleX(1);
+		transform-origin: 0% 50%;
+	}
+
+	50.1% {
+		transform: scaleX(1);
+		transform-origin: 100% 50%;
+	}
+
+	100% {
+		transform: scaleX(0);
+		transform-origin: 100% 50%;
+	}
+}
+
+a {
+	text-decoration: none;
+	color: var(--color-link);
+	cursor: pointer;
+}
+
+a:hover {
+	color: var(--color-link-hover);
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* Codrops frame: fixed over the grid, the title and links at the top left, the tags at the bottom left,
+   each group on a frosted panel. Only its links take the pointer: a gesture anywhere else reaches what's behind. */
+
+.frame,
+.frame a {
+	transition: color 0.4s;
+}
+
+.frame {
+	position: fixed;
+	z-index: 1000;
+	inset: 0;
+	padding: calc(var(--s-30) - var(--glass-pad-y)) calc(var(--margin) - var(--glass-pad-x));
+	display: grid;
+	grid-template-columns: 100%;
+	grid-template-rows: auto 1fr;
+	grid-template-areas: 'head' 'tags';
+	row-gap: 0.5rem;
+	justify-items: start;
+	pointer-events: none;
+}
+
+.frame a {
+	position: relative;
+	overflow: hidden;
+	white-space: nowrap;
+	pointer-events: auto;
+}
+
+/* The title panel's links: an underline that wipes away on hover (the tags have none) */
+.frame__links a::before {
+	content: '';
+	height: 1px;
+	width: 100%;
+	background: currentColor;
+	position: absolute;
+	left: 0;
+	top: 92%;
+	transition: transform 0.3s;
+	transform-origin: 0% 50%;
+}
+
+.frame__links a:hover::before {
+	transform: scaleX(0);
+	transform-origin: 100% 50%;
+}
+
+.frame__title {
+	margin: 0;
+	font: inherit;
+	color: var(--color-strong);
+}
+
+.frame__links,
+.frame__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
+}
+
+.frame__tags {
+	grid-area: tags;
+	align-self: end;
+}
+
+
+/* The frame's frosted panels (--glass): the title and links on one (.frame__head), the tags on their own */
+.frame__head {
+	grid-area: head;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+}
+
+.frame__head,
+.frame__tags {
+	padding: var(--glass-pad-y) var(--glass-pad-x);
+	border: 1px solid var(--glass-edge);
+	border-radius: 10px;
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(18px);
+	backdrop-filter: blur(18px);
+	transition: color 0.4s, background-color 0.6s, border-color 0.6s;
+}
+
+.frame__tags {
+	justify-self: start;
+}
+
+/* Sound on or off (js/sound.js), on its own frosted panel at the top right; on a narrow screen in the
+   tags panel's bottom-right corner, on that panel's glass */
+.frame__sound {
+	position: absolute;
+	top: calc(var(--s-30) - var(--glass-pad-y));
+	right: calc(var(--margin) - var(--glass-pad-x));
+	padding: var(--glass-pad-y) var(--glass-pad-x);
+	border: 1px solid var(--glass-edge);
+	border-radius: 10px;
+	background: var(--glass);
+	-webkit-backdrop-filter: blur(18px);
+	backdrop-filter: blur(18px);
+	font: inherit;
+	color: var(--color-strong);
+	cursor: pointer;
+	pointer-events: auto;
+	transition: color 0.4s, background-color 0.6s, border-color 0.6s;
+}
+
+.frame__sound[aria-pressed='false'] {
+	color: var(--color-link);
+}
+
+@media (max-width: 52.99em) {
+	.frame__sound {
+		/* over the tags panel, whose frosted glass would blur it away */
+		z-index: 1;
+		top: auto;
+		bottom: calc(var(--s-30) - var(--glass-pad-y));
+		border-color: transparent;
+		background: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+}
+
+/* On a narrow screen the panels run the full width */
+@media (max-width: 52.99em) {
+	.frame__head,
+	.frame__tags {
+		justify-self: stretch;
+	}
+}
